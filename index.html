@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tether</title><link rel="stylesheet" href="/style.css">
+<main>
+<h1>Tether</h1>
+<p id="note" role="status"></p>
+<form id="auth" hidden>
+<input id="name" placeholder="Username" autocomplete="username" required>
+<input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" required>
+<button value="login">Sign in</button> <button value="register">Create account</button>
+</form>
+<section id="chat" hidden>
+<div class="row"><select id="to" class="grow" aria-label="Chat with"></select><button id="out">Sign out</button></div>
+<div id="log"></div>
+<div class="row"><label><input type="checkbox" id="fwd"> Allow forwarding</label>
+<select id="life" aria-label="Disappears after"><option value="0">Keep forever</option><option value="30">30 seconds</option><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option><option value="604800">7 days</option></select>
+<select id="start" aria-label="Timer starts"><option value="open">after opening</option><option value="send">after sending</option></select></div>
+<input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime">
+<form id="compose" class="row"><input id="text" class="grow" placeholder="Message" maxlength="4000"><button id="send">Send</button></form>
+</section>
+</main>
+<script src="/app.js"></script>
