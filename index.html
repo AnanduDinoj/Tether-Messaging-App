@@ -1,22 +1,48 @@
 <!doctype html>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tether</title><link rel="stylesheet" href="/style.css">
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Private messaging where the sender decides how long photos and videos last and whether they can be forwarded.">
+<meta name="theme-color" content="#070b16">
+<title>Tether | Messages on your terms</title>
+<link rel="stylesheet" href="/style.css">
+<header>
+  <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#5ef2e0" stroke-width="2.5">
+    <circle cx="9" cy="23" r="5"/><circle cx="23" cy="9" r="5"/><path d="M13 19 19 13"/>
+  </svg>
+  <span>TETHER</span>
+</header>
 <main>
-<h1>Tether</h1>
-<p id="note" role="status"></p>
-<form id="auth" hidden>
-<input id="name" placeholder="Username" autocomplete="username" required>
-<input id="password" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" required>
-<button value="login">Sign in</button> <button value="register">Create account</button>
-</form>
-<section id="chat" hidden>
-<div class="row"><select id="to" class="grow" aria-label="Chat with"></select><button id="out">Sign out</button></div>
-<div id="log"></div>
-<div class="row"><label><input type="checkbox" id="fwd"> Allow forwarding</label>
-<select id="life" aria-label="Disappears after"><option value="0">Keep forever</option><option value="30">30 seconds</option><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option><option value="604800">7 days</option></select>
-<select id="start" aria-label="Timer starts"><option value="open">after opening</option><option value="send">after sending</option></select></div>
-<input type="file" id="file" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime">
-<form id="compose" class="row"><input id="text" class="grow" placeholder="Message" maxlength="4000"><button id="send">Send</button></form>
-</section>
+  <section class="hero">
+    <h1>Send it.<br><em>Stay in control.</em></h1>
+    <p>Share messages, photos and videos, and decide what happens next.</p>
+    <ul>
+      <li><b>Timed messages</b> from 30 seconds to 7 days</li>
+      <li><b>Forwarding off</b> unless you allow it</li>
+      <li><b>Delete for everyone</b> whenever you choose</li>
+    </ul>
+  </section>
+  <p id="note" role="status"></p>
+  <form id="auth" class="panel" hidden>
+    <h2>Enter Tether</h2>
+    <label for="name">Username</label>
+    <input id="name" autocomplete="username" required>
+    <label for="password">Password (8+ characters)</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button value="login" class="primary">Sign in</button>
+    <button value="register">Create account</button>
+  </form>
+  <section id="chat" class="panel" hidden>
+    <div class="row top"><select id="to" class="grow" aria-label="Chat with"></select><button id="out">Sign out</button></div>
+    <div id="log" aria-live="polite"></div>
+    <div class="row options">
+      <label><input type="checkbox" id="fwd"> Allow forwarding</label>
+      <select id="life" aria-label="Disappears after"><option value="0">Keep forever</option><option value="30">30 seconds</option><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option><option value="604800">7 days</option></select>
+      <select id="start" aria-label="Timer starts"><option value="open">after opening</option><option value="send">after sending</option></select>
+    </div>
+    <input type="file" id="file" aria-label="Photo or video" accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm,video/quicktime">
+    <form id="compose" class="row"><input id="text" class="grow" placeholder="Write a message" aria-label="Message" maxlength="4000"><button id="send" class="primary">Send</button></form>
+  </section>
 </main>
 <script src="/app.js"></script>
+</html>
